@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="./css/main.css" />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="./images/favicon-32x32.png"
+    />
+
+    <title>Frontend Mentor | Dine Website Challenge</title>
+  </head>
+  <body>
+    <div class="site-wrapper">
+      <header class="booking-page-header">
+        <div class="booking-header">
+          <div class="booking-header-container">
+            <a
+              href="./index.html"
+              class="home-link"
+              aria-label="Go to home page"
+              ><img
+                src="./images/logo.svg"
+                alt="Dine Logo"
+                width="82"
+                height="32"
+                loading="eager"
+                decoding="async"
+            /></a>
+
+            <div class="booking-header-text">
+              <h1>Reservations</h1>
+              <p>
+                We can’t wait to host you. If you have any special requirements
+                please feel free to call on the phone number below. We’ll be
+                happy to accommodate you.
+              </p>
+            </div>
+            <a href="#reservation" class="primary-btn booking-page"
+              >Reserve Place</a
+            >
+          </div>
+        </div>
+      </header>
+      <main>
+        <section
+          id="reservation"
+          class="reservation"
+          aria-labelledby="reservation-heading"
+        >
+          <h2 id="reservation-heading" class="visually-hidden">
+            Reserveation Form
+          </h2>
+          <form id="reservationForm" class="reservation-form" novalidate>
+            <div class="input-group">
+              <label for="name" class="visually-hidden">Name</label>
+              <input
+                type="text"
+                id="name"
+                name="name"
+                autocomplete="name"
+                aria-describedby="name-error"
+                placeholder="Name"
+                required
+              />
+              <span
+                class="error-message"
+                id="name-error"
+                aria-live="polite"
+              ></span>
+            </div>
+            <div class="input-group">
+              <label for="email" class="visually-hidden">Email</label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                autocomplete="email"
+                aria-describedby="email-error"
+                placeholder="Email"
+                required
+              />
+              <span
+                class="error-message"
+                id="email-error"
+                aria-live="polite"
+              ></span>
+            </div>
+            <div class="input-group date-group">
+              <fieldset class="date-fieldset">
+                <legend class="visually-hidden">Pick a date</legend>
+                <div class="date-label-group">
+                  <label class="date-label" aria-hidden="true"
+                    >Pick a date</label
+                  >
+                  <span
+                    id="date-error"
+                    class="error-message"
+                    aria-live="polite"
+                  ></span>
+                </div>
+
+                <div class="date-input">
+                  <label for="month" class="visually-hidden">Month</label>
+                  <input
+                    type="text"
+                    inputmode="numeric"
+                    pattern="[0-9]*"
+                    id="month"
+                    name="month"
+                    placeholder="MM"
+                    maxlength="2"
+                    aria-describedby="date-error"
+                    required
+                  />
+                </div>
+
+                <div class="date-input">
+                  <label for="day" class="visually-hidden">Day</label>
+                  <input
+                    type="text"
+                    inputmode="numeric"
+                    pattern="[0-9]*"
+                    id="day"
+                    name="day"
+                    placeholder="DD"
+                    maxlength="2"
+                    aria-describedby="date-error"
+                    required
+                  />
+                </div>
+
+                <div class="date-input">
+                  <label for="year" class="visually-hidden">Year</label>
+                  <input
+                    type="text"
+                    inputmode="numeric"
+                    pattern="[0-9]*"
+                    id="year"
+                    name="year"
+                    placeholder="YYYY"
+                    maxlength="4"
+                    aria-describedby="date-error"
+                    required
+                  />
+                </div>
+              </fieldset>
+            </div>
+
+            <div class="input-group time-group">
+              <fieldset class="time-fieldset">
+                <legend class="visually-hidden">Pick a time</legend>
+                <div class="time-label-group">
+                  <label class="time-label" aria-hidden="true"
+                    >Pick a time</label
+                  >
+                  <span
+                    id="time-error"
+                    class="error-message"
+                    aria-live="polite"
+                  ></span>
+                </div>
+
+                <div class="time-input">
+                  <label for="hours" class="visually-hidden">Hours</label>
+                  <input
+                    type="text"
+                    inputmode="numeric"
+                    pattern="[0-9]*"
+                    id="hours"
+                    name="hours"
+                    placeholder="09"
+                    maxlength="2"
+                    aria-describedby="time-error"
+                    required
+                  />
+                </div>
+
+                <div class="time-input">
+                  <label for="minutes" class="visually-hidden">Minutes</label>
+                  <input
+                    type="text"
+                    inputmode="numeric"
+                    pattern="[0-9]*"
+                    id="minutes"
+                    name="minutes"
+                    placeholder="00"
+                    maxlength="2"
+                    aria-describedby="time-error"
+                    required
+                  />
+                </div>
+
+                <div
+                  class="ampm-dropdown"
+                  role="combobox"
+                  aria-expanded="false"
+                  aria-haspopup="listbox"
+                >
+                  <button
+                    type="button"
+                    id="ampmToggle"
+                    class="ampm-toggle"
+                    aria-labelledby="ampmLabel"
+                  >
+                    <span id="ampmLabel">AM</span
+                    ><span class="arrow"
+                      ><img
+                        src="./images/icons/icon-arrow.svg"
+                        alt=""
+                        aria-hidden="true"
+                    /></span>
+                  </button>
+                  <ul
+                    class="ampm-options"
+                    role="listbox"
+                    aria-labelledby="ampmLabel"
+                    hidden
+                  >
+                    <li
+                      role="option"
+                      class="option-time"
+                      data-value="AM"
+                      aria-selected="true"
+                    >
+                      <span class="check"
+                        ><img
+                          src="./images/icons/icon-check.svg"
+                          alt=""
+                          aria-hidden="true" /></span
+                      ><span>AM</span>
+                    </li>
+                    <li
+                      role="option"
+                      class="option-time"
+                      data-value="PM"
+                      aria-selected="false"
+                    >
+                      <span class="check"
+                        ><img
+                          src="./images/icons/icon-check.svg"
+                          alt=""
+                          aria-hidden="true" /></span
+                      ><span>PM</span>
+                    </li>
+                  </ul>
+
+                  <input type="hidden" name="ampm" id="ampmValue" value="AM" />
+                </div>
+              </fieldset>
+            </div>
+
+            <div class="input-group people-group">
+              <label for="people" class="visually-hidden"
+                >Number of people</label
+              >
+
+              <div class="people-wrapper">
+                <button
+                  type="button"
+                  class="people-btn minus"
+                  aria-label="Decrease number of people"
+                >
+                  <svg xmlns="http://www.w3.org/2000/svg" width="7" height="3">
+                    <path
+                      fill="currentColor"
+                      d="M6.425 2.977V.601H.629v2.376z"
+                    />
+                  </svg>
+                </button>
+
+                <input
+                  type="number"
+                  id="people"
+                  name="people"
+                  min="1"
+                  step="1"
+                  value="4"
+                  readonly
+                  aria-describedby="people-error"
+                  class="real-input"
+                  tabindex="-1"
+                />
+
+                <span class="people-display"></span>
+
+                <button
+                  type="button"
+                  class="people-btn plus"
+                  aria-label="Increase number of people"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="10"
+                    height="11"
+                  >
+                    <path
+                      fill="currentColor"
+                      d="M6.227 10.156V6.727h3.429V4.342H6.227V.913H3.842v3.429H.413v2.385h3.429v3.429z"
+                    />
+                  </svg>
+                </button>
+              </div>
+
+              <span
+                class="error-message"
+                id="people-error"
+                aria-live="polite"
+              ></span>
+            </div>
+
+            <button type="submit" id="submitBtn" class="submit-btn">
+              Make Reservation
+            </button>
+          </form>
+        </section>
+      </main>
+      <footer>
+        <div class="footer-container">
+          <img
+            src="./images/logo.svg"
+            class="footer-logo"
+            alt="Dine Logo"
+            width="104"
+            height="40"
+            loading="lazy"
+            decoding="async"
+          />
+          <div class="footer-content">
+            <div class="address">
+              <p>Marthwaite, Sedbergh</p>
+              <p>Cumbria</p>
+              <p>+00 44 123 4567</p>
+            </div>
+            <div class="opening-times">
+              <p>Open Times</p>
+              <p>Mon - Fri: 09:00 AM - 10:00 PM</p>
+              <p>Sat - Sun: 09:00 AM - 11:30 PM</p>
+            </div>
+          </div>
+        </div>
+      </footer>
+      <div id="toast-overlay" class="toast-overlay" aria-hidden="true"></div>
+      <div
+        id="toast"
+        role="status"
+        aria-live="polite"
+        aria-atomic="true"
+        aria-hidden="true"
+        class="toast"
+      >
+        <div class="toast-content">
+          <img src="./images/icons/icon-success-check.svg" alt="" />
+          <div class="toast-text">
+            <span>Thank you!</span>
+            <p>
+              We received your reservation request. You should receive a
+              confirmation email shortly.
+            </p>
+          </div>
+        </div>
+        <div class="toast-progress"></div>
+      </div>
+    </div>
+
+    <script src="./validation.js"></script>
+  </body>
+</html>

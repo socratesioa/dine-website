@@ -1,0 +1,44 @@
+@use "../abstracts" as *;
+@use "../base/typography" as typo;
+
+footer {
+  background-color: $clr-bg-dark;
+  color: $clr-text-light;
+  padding: 80px 24px 78px 24px;
+  @include respond(small, min) {
+    padding: 64px 40px 62px 40px;
+  }
+  @include respond(large, min) {
+    padding: 78px 0 76px 0;
+  }
+}
+
+.footer-container {
+  display: grid;
+  gap: 42px;
+  justify-items: center;
+  @include respond(small, min) {
+    grid-template-columns: auto 1fr;
+    gap: 130px;
+    justify-items: start;
+  }
+  @include respond(large, min) {
+    gap: 193px;
+    max-width: 1110px;
+    margin: 0 auto;
+  }
+}
+
+.footer-content {
+  display: grid;
+  gap: 32px;
+  text-align: center;
+  @include text-preset(typo.$footer);
+  @include respond(small, min) {
+    text-align: left;
+  }
+  @include respond(large, min) {
+    grid-template-columns: 1fr 1fr;
+    gap: 124px;
+  }
+}

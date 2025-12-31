@@ -1,0 +1,103 @@
+@use "../abstracts" as *;
+@use "../base/typography" as typo;
+
+header h1 span {
+  display: block;
+}
+
+.hero-container {
+  @include respond(large, min) {
+    display: grid;
+    grid-template-columns: auto 895px;
+    background-color: $clr-bg-dark;
+    align-items: start;
+    position: relative;
+    z-index: 0;
+  }
+}
+
+.hero-bg-wrapper {
+  background-color: #181818;
+  height: 220px;
+  background-image: url("../images/homepage/hero-bg-mobile.jpg");
+  background-image: image-set(
+    url("../images/homepage/hero-bg-mobile.jpg") 1x,
+    url("../images/homepage/hero-bg-mobile@2x.jpg") 2x
+  );
+  background-repeat: no-repeat;
+  background-position: top center;
+  @include respond(small, min) {
+    height: 373px;
+    background-image: url("../images/homepage/hero-bg-tablet.jpg");
+    background-image: image-set(
+      url("../images/homepage/hero-bg-tablet.jpg") 1x,
+      url("../images/homepage/hero-bg-tablet@2x.jpg") 2x
+    );
+  }
+  @include respond(large, min) {
+    height: 820px;
+    max-width: 895px;
+    background-image: url("../images/homepage/hero-bg-desktop.jpg");
+    background-image: image-set(
+      url("../images/homepage/hero-bg-desktop.jpg") 1x,
+      url("../images/homepage/hero-bg-desktop@2x.jpg") 2x
+    );
+    grid-column: 2;
+    grid-row: 1;
+    z-index: 1;
+  }
+}
+
+.hero-content {
+  display: grid;
+  justify-items: center;
+  gap: 36px;
+  background-color: $clr-bg-dark;
+  color: $clr-text-light;
+  padding: 12px 24px 152px 24px;
+  @include respond(small, min) {
+    padding: 1px 40px 216px 40px;
+    gap: 38px;
+  }
+  @include respond(large, min) {
+    justify-items: left;
+    background-color: transparent;
+    gap: 153px;
+    padding: 0;
+    position: absolute;
+    top: 65px;
+    left: 165px;
+    z-index: 2;
+  }
+}
+
+.hero-text {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  @include respond(small, min) {
+    max-width: 573px;
+    width: 100%;
+    margin: 0 auto;
+  }
+  @include respond(large, min) {
+    max-width: 507px;
+    width: 507px;
+    margin: 0;
+    text-align: left;
+    justify-items: start;
+  }
+}
+
+.hero-text p {
+  margin-top: 21px;
+  margin-bottom: 53px;
+  @include respond(small, min) {
+    margin-top: 20px;
+    margin-bottom: 52px;
+  }
+  @include respond(large, min) {
+    margin-top: 10px;
+    margin-bottom: 40px;
+  }
+}

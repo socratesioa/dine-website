@@ -1,0 +1,168 @@
+@use "../abstracts" as *;
+@use "../base/typography" as typo;
+
+.features {
+  padding: 0 24px;
+  margin-bottom: 124px;
+  @include respond(small, min) {
+    margin-bottom: 120px;
+    padding: 120px 40px 0 40px;
+    position: relative;
+    z-index: 50;
+  }
+  @include respond(large, min) {
+    margin-bottom: 160px;
+    padding: 160px 0 0 0;
+  }
+}
+
+.features-container {
+  @include respond(large, min) {
+    max-width: 1110px;
+    width: 100%;
+    margin: 0 auto;
+  }
+}
+
+.feature-article {
+  @include respond(large, min) {
+    display: grid;
+    grid-template-columns: 540px 1fr;
+    grid-template-areas:
+      "image content"
+      "image tabs";
+    row-gap: 79px;
+    column-gap: 125px;
+  }
+}
+
+.feature-img-wrapper {
+  aspect-ratio: 326 / 400;
+  @include respond(small, min) {
+    aspect-ratio: 573 / 360;
+    position: relative;
+    z-index: 90;
+  }
+  @include respond(large, min) {
+    aspect-ratio: 540 / 600;
+    grid-area: image;
+  }
+}
+
+.feature-img-wrapper::before {
+  @include respond(small, min) {
+    content: "";
+    position: absolute;
+    width: 160px;
+    height: 76px;
+    background-image: url("../images/patterns/pattern-lines.svg");
+    background-repeat: no-repeat;
+    left: 0;
+    top: -38px;
+    z-index: 91;
+    pointer-events: none;
+  }
+  @include respond(large, min) {
+    left: -40px;
+  }
+}
+
+.feature-img {
+  width: 100%;
+  height: auto;
+  box-shadow: 0 75px 100px -50px hsla(219, 20%, 28%, 0.5);
+  margin-bottom: 49px;
+  @include respond(small, min) {
+    aspect-ratio: 573 / 360;
+    width: calc(100% - 115px);
+    margin: 0 auto;
+    margin-bottom: 57px;
+    position: relative;
+    z-index: 51;
+  }
+  @include respond(large, min) {
+    aspect-ratio: 540 / 600;
+    width: 100%;
+    margin-bottom: 0;
+  }
+}
+
+.feature-contents {
+  margin-top: 27px;
+  display: grid;
+  gap: 27px;
+  justify-items: center;
+  @include respond(small, min) {
+    max-width: 457px;
+    width: 100%;
+    margin: 0 auto;
+    margin-top: 47px;
+    gap: 60px;
+  }
+  @include respond(large, min) {
+    grid-area: content;
+    max-width: none;
+    margin: 0;
+    align-content: end;
+    justify-items: start;
+  }
+}
+
+.feature-article-text {
+  display: grid;
+  gap: 13px;
+  text-align: center;
+  @include respond(small, min) {
+    gap: 19px;
+  }
+  @include respond(large, min) {
+    text-align: left;
+  }
+}
+
+.tabs {
+  display: grid;
+  gap: 16px;
+  @include respond(medium, min) {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+  @include respond(large, min) {
+    grid-area: tabs;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    align-content: start;
+    justify-items: start;
+  }
+}
+
+.features-pattern {
+  display: none;
+  @include respond(small, min) {
+    position: absolute;
+    display: block;
+    top: 0;
+    left: -517px;
+    pointer-events: none;
+    z-index: 49;
+  }
+  @include respond(large, min) {
+    left: -350px;
+  }
+}
+
+.features-lines {
+  display: none;
+  @include respond(small, min) {
+    display: block;
+    position: absolute;
+    top: 82px;
+    left: 40px;
+    pointer-events: none;
+    z-index: 52;
+  }
+  @include respond(large, min) {
+    top: 122px;
+    left: 0;
+  }
+}

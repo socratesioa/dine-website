@@ -1,0 +1,88 @@
+@use "../abstracts" as *;
+@use "../base/typography" as typo;
+
+.home-link {
+  display: inline-block;
+}
+
+.booking-page-header {
+  position: relative;
+  z-index: 0;
+}
+
+.booking-header {
+  height: 600px;
+  background-image: url("../images/booking/hero-bg-mobile.jpg");
+  background-image: image-set(
+    url("../images/booking/hero-bg-mobile.jpg") 1x,
+    url("../images/booking/hero-bg-mobile@2x.jpg") 2x
+  );
+  background-repeat: no-repeat;
+  background-position: top center;
+
+  @media (min-width: 376px) {
+    background-image: url("../images/booking/hero-bg-tablet.jpg");
+    background-image: image-set(
+      url("../images/booking/hero-bg-tablet.jpg") 1x,
+      url("../images/booking/hero-bg-tablet@2x.jpg") 2x
+    );
+  }
+  @media (min-width: 769px) {
+    background-image: url("../images/booking/hero-bg-desktop.jpg");
+    background-image: image-set(
+      url("../images/booking/hero-bg-desktop.jpg") 1x,
+      url("../images/booking/hero-bg-desktop@2x.jpg") 2x
+    );
+  }
+}
+
+.booking-header-container {
+  padding: 56px 24px;
+  color: $clr-text-light;
+  text-align: center;
+  @include respond(small, min) {
+    padding: 56px 40px;
+  }
+  @include respond(large, min) {
+    max-width: 1110px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 65px 0;
+    text-align: left;
+  }
+}
+
+.booking-header-container img {
+  margin: 0 auto;
+  @include respond(small, min) {
+    margin: 0;
+  }
+}
+
+.booking-header-text {
+  display: grid;
+  gap: 13px;
+  margin-top: 44px;
+  margin-bottom: 19px;
+  @include respond(small, min) {
+    max-width: 573px;
+    width: 100%;
+    margin: 0 auto;
+    gap: 12px;
+    margin-top: 70px;
+  }
+  @include respond(large, min) {
+    max-width: 445px;
+    width: 100%;
+    margin: 0;
+    margin-top: 153px;
+    gap: 18px;
+  }
+}
+
+.booking-page {
+  padding: 23px 46px;
+  @include respond(small, min) {
+    display: none;
+  }
+}

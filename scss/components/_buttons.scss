@@ -1,0 +1,116 @@
+@use "../abstracts" as *;
+@use "../base/typography" as typo;
+
+.primary-btn {
+  display: inline-block;
+  outline: none;
+  @include text-preset(typo.$buttons);
+  color: $clr-text-light;
+  text-decoration: none;
+  text-transform: uppercase;
+  padding: 23px 52.5px;
+  border: 1px solid $clr-text-light;
+  transition: color 0.3s ease, background-color 0.3s ease;
+}
+
+.primary-btn:hover {
+  background-color: $clr-text-light;
+  color: $clr-text-dark;
+}
+
+.primary-btn:focus-visible {
+  outline-offset: 4px;
+  outline: 2px solid $clr-accent;
+}
+
+.secondary-btn {
+  display: inline-block;
+  outline: none;
+  @include text-preset(typo.$buttons);
+  color: $clr-text-light;
+  background-color: $clr-bg-dark;
+  text-decoration: none;
+  text-transform: uppercase;
+  padding: 23px 52.5px;
+  border: 1px solid $clr-bg-dark;
+  transition: color 0.3s ease, background-color 0.3s ease;
+}
+
+.secondary-btn:hover {
+  background-color: $clr-body-bg;
+  color: $clr-text-dark;
+}
+
+.secondary-btn:focus-visible {
+  outline-offset: 4px;
+  outline: 2px solid $clr-accent;
+}
+
+.feature-btn {
+  border: none;
+  outline: none;
+  background: none;
+  @include text-preset(typo.$heading-s);
+  text-transform: uppercase;
+  color: hsla(0, 0%, 30%, 0.5);
+  cursor: pointer;
+  @include respond(small, min) {
+    padding-bottom: 6px;
+  }
+  @include respond(large, min) {
+    padding-bottom: 0;
+  }
+}
+
+.feature-btn:hover {
+  color: hsl(0, 0%, 30%);
+}
+
+.feature-btn[aria-selected="true"] {
+  color: hsl(0, 0%, 30%);
+  position: relative;
+}
+
+.feature-btn[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  width: 48px;
+  height: 1px;
+  background-color: #9e7f66;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  pointer-events: none;
+  @include respond(large, min) {
+    width: 95px;
+    bottom: 50%;
+    left: -127px;
+    transform: translateY(-50%);
+  }
+}
+
+.feature-btn:focus-visible {
+  outline-offset: 4px;
+  outline: 2px solid $clr-accent;
+}
+
+.submit-btn {
+  background-color: $clr-bg-dark;
+  color: $clr-text-light;
+  @include text-preset(typo.$heading-s);
+  text-transform: uppercase;
+  border: 1px solid $clr-bg-dark;
+  padding: 17px;
+  cursor: pointer;
+  transition: color 0.3s ease, background-color 0.3s ease;
+}
+
+.submit-btn:hover {
+  background-color: $clr-body-bg;
+  color: $clr-text-dark;
+}
+
+.submit-btn:focus-visible {
+  outline-offset: 4px;
+  outline: 2px solid $clr-accent;
+}

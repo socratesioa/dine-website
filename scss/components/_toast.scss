@@ -1,0 +1,75 @@
+@use "../abstracts" as *;
+@use "../base/typography" as typo;
+
+.toast {
+  display: none;
+  position: fixed;
+  z-index: 20000;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  border: 2px solid hsl(27, 22%, 80%);
+  border-radius: 8px;
+  padding: 32px;
+  background-color: hsl(27, 22%, 81%);
+  max-width: 540px;
+  width: 100%;
+  box-shadow: 0 75px 100px -50px hsla(219, 20%, 28%, 0.5);
+  overflow: hidden;
+}
+
+.toast-progress {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 6px;
+  background-color: $clr-bg-dark;
+  width: 0%;
+  animation: fill-bar 4s linear forwards;
+}
+
+@keyframes fill-bar {
+  from {
+    width: 0%;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+.toast-content {
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  gap: 32px;
+  align-items: center;
+}
+
+.toast-text {
+  color: $clr-bg-dark;
+  @include text-preset(typo.$body-2);
+}
+
+.toast-text span {
+  @include text-preset(typo.$heading-m);
+  display: block;
+  margin-bottom: 8px;
+  @include respond(small, min) {
+    @include text-preset(typo.$heading-m);
+  }
+}
+
+.toast.visible {
+  display: block;
+}
+
+.toast-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  z-index: 15000;
+}
+
+.toast-overlay.visible {
+  display: block;
+}

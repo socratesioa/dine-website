@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="./css/main.css" />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="./images/favicon-32x32.png"
+    />
+
+    <title>Frontend Mentor | Dine Website Challenge</title>
+  </head>
+  <body>
+    <div class="site-wrapper">
+      <header>
+        <div class="hero-container">
+          <div class="hero-bg-wrapper"></div>
+          <div class="hero-content">
+            <img
+              src="./images/logo.svg"
+              class="header-logo"
+              alt="Dine Logo"
+              width="83"
+              height="32"
+              loading="eager"
+              decoding="async"
+            />
+            <div class="hero-text">
+              <h1>Exquisite dining <span>since 1989</span></h1>
+              <p>
+                Experience our seasonal menu in beautiful country surroundings.
+                Eat the freshest produce from the comfort of our farmhouse.
+              </p>
+              <a href="./booking.html" class="primary-btn">Book a table</a>
+            </div>
+          </div>
+        </div>
+      </header>
+      <main>
+        <section id="intro" class="intro" aria-labelledby="intro-heading">
+          <h2 id="intro-heading" class="visually-hidden">
+            From our farm to your plate
+          </h2>
+          <article class="intro-article enjoyable">
+            <picture>
+              <source
+                srcset="
+                  ./images/homepage/enjoyable-place-desktop.jpg    1x,
+                  ./images/homepage/enjoyable-place-desktop@2x.jpg 2x
+                "
+                media="(min-width: 1200px)"
+              />
+              <source
+                srcset="
+                  ./images/homepage/enjoyable-place-tablet.jpg    1x,
+                  ./images/homepage/enjoyable-place-tablet@2x.jpg 2x
+                "
+                media="(min-width: 600px)"
+              />
+              <img
+                srcset="
+                  ./images/homepage/enjoyable-place-mobile.jpg    1x,
+                  ./images/homepage/enjoyable-place-mobile@2x.jpg 2x
+                "
+                src="./images/homepage/enjoyable-place-mobile.jpg"
+                class="intro-article-img"
+                alt="Our farm"
+                width="327"
+                height="400"
+                loading="eager"
+                decoding="async"
+              />
+            </picture>
+            <div class="intro-article-text">
+              <h3>Enjoyable place <span>for all the family</span></h3>
+              <p>
+                Our relaxed surroundings make dining with us a great experience
+                for everyone. We can even arrange a tour of the farm before your
+                meal.
+              </p>
+            </div>
+          </article>
+          <article class="intro-article locally">
+            <picture>
+              <source
+                srcset="
+                  ./images/homepage/locally-sourced-desktop.jpg    1x,
+                  ./images/homepage/locally-sourced-desktop@2x.jpg 2x
+                "
+                media="(min-width: 1200px)"
+              />
+              <source
+                srcset="
+                  ./images/homepage/locally-sourced-tablet.jpg    1x,
+                  ./images/homepage/locally-sourced-tablet@2x.jpg 2x
+                "
+                media="(min-width: 600px)"
+              />
+              <img
+                srcset="
+                  ./images/homepage/locally-sourced-mobile.jpg    1x,
+                  ./images/homepage/locally-sourced-mobile@2x.jpg 2x
+                "
+                src="./images/homepage/locally-sourced-mobile.jpg"
+                class="intro-article-img no-shadow"
+                alt="A guest sampling our food"
+                width="327"
+                height="400"
+                loading="eager"
+                decoding="async"
+              />
+            </picture>
+            <div class="intro-article-text">
+              <h3>The most locally <span>sourced food</span></h3>
+              <p>
+                All our ingredients come directly from our farm or local
+                fishery. So you can be sure that you’re eating the freshest,
+                most sustainable food.
+              </p>
+            </div>
+          </article>
+          <img
+            src="./images/patterns/pattern-curve-top-left.svg"
+            class="pattern-curve-top-left"
+            alt=""
+            aria-hidden="true"
+            width="895"
+            height="320"
+            loading="lazy"
+            decoding="async"
+          />
+          <img
+            src="./images/patterns/pattern-curve-top-right.svg"
+            class="pattern-curve-top-right"
+            alt=""
+            aria-hidden="true"
+            width="895"
+            height="320"
+            loading="lazy"
+            decoding="async"
+          />
+          <img
+            src="./images/patterns/pattern-lines.svg"
+            class="lines"
+            alt=""
+            aria-hidden="true"
+            width="160"
+            height="76"
+            loading="lazy"
+            decoding="async"
+          />
+        </section>
+        <section
+          id="highlights"
+          class="highlights"
+          aria-labelledby="highlights-heading"
+        >
+          <div class="highlights-container">
+            <div class="highlights-intro">
+              <h2 id="highlights-heading">A few highlights from our menu</h2>
+              <p>
+                We cater for all dietary requirements, but here’s a glimpse at
+                some of our diner’s favourites. Our menu is revamped every
+                season.
+              </p>
+            </div>
+            <div class="highlights-articles-container">
+              <article class="highlights-article">
+                <picture>
+                  <source
+                    srcset="
+                      ./images/homepage/salmon-desktop-tablet.jpg    1x,
+                      ./images/homepage/salmon-desktop-tablet@2x.jpg 2x
+                    "
+                    media="(min-width: 600px)"
+                  />
+                  <img
+                    srcset="
+                      ./images/homepage/salmon-mobile.jpg    1x,
+                      ./images/homepage/salmon-mobile@2x.jpg 2x
+                    "
+                    src="./images/homepage/salmon-mobile.jpg"
+                    class="highlights-article-img"
+                    alt="A beatutifully presented pan-seared salmon dish"
+                    width="327"
+                    height="245"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </picture>
+                <div class="hightlight-text">
+                  <h3 class="highlight-heading">Seared Salmon Fillet</h3>
+                  <p class="menu-desc">
+                    Our locally sourced salmon served with a refreshing
+                    buckwheat summer salad.
+                  </p>
+                </div>
+              </article>
+              <article class="highlights-article">
+                <picture>
+                  <source
+                    srcset="
+                      ./images/homepage/beef-desktop-tablet.jpg    1x,
+                      ./images/homepage/beef-desktop-tablet@2x.jpg 2x
+                    "
+                    media="(min-width: 600px)"
+                  />
+                  <img
+                    srcset="
+                      ./images/homepage/beef-mobile.jpg    1x,
+                      ./images/homepage/beef-mobile@2x.jpg 2x
+                    "
+                    src="./images/homepage/beef-mobile.jpg"
+                    class="highlights-article-img"
+                    alt="Fillet Mignon presented on a plate"
+                    width="327"
+                    height="245"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </picture>
+                <div class="hightlight-text">
+                  <h3 class="highlight-heading">Rosemary Filet Mignon</h3>
+                  <p class="menu-desc">
+                    Our prime beef served to your taste with a delicious choice
+                    of seasonal sides.
+                  </p>
+                </div>
+              </article>
+              <article class="highlights-article">
+                <picture>
+                  <source
+                    srcset="
+                      ./images/homepage/chocolate-desktop-tablet.jpg    1x,
+                      ./images/homepage/chocolate-desktop-tablet@2x.jpg 2x
+                    "
+                    media="(min-width: 600px)"
+                  />
+                  <img
+                    srcset="
+                      ./images/homepage/chocolate-mobile.jpg    1x,
+                      ./images/homepage/chocolate-mobile@2x.jpg 2x
+                    "
+                    src="./images/homepage/chocolate-mobile.jpg"
+                    class="highlights-article-img"
+                    alt="Two glass servings of creamy mousse topped with summer fruits and dark chocolate shavings"
+                    width="327"
+                    height="245"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </picture>
+                <div class="hightlight-text">
+                  <h3 class="highlight-heading">
+                    Summer Fruit Chocolate Mousse
+                  </h3>
+                  <p class="menu-desc">
+                    Creamy mousse combined with summer fruits and dark chocolate
+                    shavings.
+                  </p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+        <section
+          id="features"
+          class="features"
+          aria-labelledby="features-heading"
+        >
+          <h2 id="features-heading" class="visually-hidden">
+            Suitable for special family moments
+          </h2>
+          <div class="features-container">
+            <article
+              id="panel"
+              class="feature-article"
+              role="tabpanel"
+              aria-labelledby="tab1"
+            >
+              <picture id="featureImg" class="feature-img-wrapper">
+                <source
+                  id="sourceDesktop"
+                  srcset="
+                    ./images/homepage/family-gathering-desktop.jpg    1x,
+                    ./images/homepage/family-gathering-desktop@2x.jpg 2x
+                  "
+                  media="(min-width: 1200px)"
+                />
+                <source
+                  id="sourceTablet"
+                  srcset="
+                    ./images/homepage/family-gathering-tablet.jpg    1x,
+                    ./images/homepage/family-gathering-tablet@2x.jpg 2x
+                  "
+                  media="(min-width: 600px)"
+                />
+                <img
+                  id="sourceMobile"
+                  srcset="
+                    ./images/homepage/family-gathering-mobile.jpg    1x,
+                    ./images/homepage/family-gathering-mobile@2x.jpg 2x
+                  "
+                  src="./images/homepage/family-gathering-mobile.jpg"
+                  class="feature-img"
+                  alt="A family sitting around the table, enjoying food"
+                  width="326"
+                  height="400"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </picture>
+              <div class="tabs" role="tablist">
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected="true"
+                  aria-controls="panel"
+                  class="feature-btn"
+                  id="tab1"
+                >
+                  Family Gathering
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected="false"
+                  aria-controls="panel"
+                  class="feature-btn"
+                  id="tab2"
+                >
+                  Special Events
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected="false"
+                  aria-controls="panel"
+                  class="feature-btn"
+                  id="tab3"
+                >
+                  Social Events
+                </button>
+              </div>
+              <div class="feature-contents">
+                <div id="featureText" class="feature-article-text">
+                  <h3>Family Gathering</h3>
+                  <p>
+                    We love catering for entire families. So please bring
+                    everyone along for a special meal with your loved ones.
+                    We’ll provide a memorable experience for all.
+                  </p>
+                </div>
+                <a href="./booking.html" class="secondary-btn">Book a Table</a>
+              </div>
+            </article>
+          </div>
+          <img
+            src="./images/patterns/pattern-curve-top-right.svg"
+            class="features-pattern"
+            alt=""
+            aria-hidden="true"
+            width="895"
+            height="320"
+            loading="lazy"
+            decoding="async"
+          />
+        </section>
+        <section id="cta" class="cta" aria-labelledby="cta-heading">
+          <div class="cta-content">
+            <h2 id="cta-heading">Ready to make a reservation?</h2>
+            <a href="./booking.html" class="primary-btn">Book a table</a>
+          </div>
+        </section>
+      </main>
+      <footer>
+        <div class="footer-container">
+          <img
+            src="./images/logo.svg"
+            class="footer-logo"
+            alt="Dine Logo"
+            width="104"
+            height="40"
+            loading="lazy"
+            decoding="async"
+          />
+          <div class="footer-content">
+            <div class="address">
+              <p>Marthwaite, Sedbergh</p>
+              <p>Cumbria</p>
+              <p>+00 44 123 4567</p>
+            </div>
+            <div class="opening-times">
+              <p>Open Times</p>
+              <p>Mon - Fri: 09:00 AM - 10:00 PM</p>
+              <p>Sat - Sun: 09:00 AM - 11:30 PM</p>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
+    <script src="./main.js"></script>
+  </body>
+</html>

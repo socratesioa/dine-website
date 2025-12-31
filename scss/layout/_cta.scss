@@ -1,0 +1,54 @@
+@use "../abstracts" as *;
+@use "../base/typography" as typo;
+
+.cta {
+  background-image: url("../images/homepage/ready-bg-mobile.jpg");
+  background-image: image-set(
+    url("../images/homepage/ready-bg-mobile.jpg") 1x,
+    url("../images/homepage/ready-bg-mobile@2x.jpg") 2x
+  );
+  background-repeat: no-repeat;
+  background-size: cover;
+  padding: 84px 24px 80px 24px;
+  @include respond(small, min) {
+    padding: 72px 76.5px 64px 76.5px;
+    background-image: url("../images/homepage/ready-bg-tablet.jpg");
+    background-image: image-set(
+      url("../images/homepage/ready-bg-tablet.jpg") 1x,
+      url("../images/homepage/ready-bg-tablet@2x.jpg") 2x
+    );
+  }
+  @include respond(large, min) {
+    background-image: url("../images/homepage/ready-bg-desktop.jpg");
+    background-image: image-set(
+      url("../images/homepage/ready-bg-desktop.jpg") 1x,
+      url("../images/homepage/ready-bg-desktop@2x.jpg") 2x
+    );
+    padding: 88px 0;
+  }
+}
+
+.cta-content {
+  display: grid;
+  justify-items: center;
+  gap: 20px;
+  text-align: center;
+  @include respond(small, min) {
+    gap: 24px;
+  }
+  @include respond(large, min) {
+    grid-template-columns: 1fr auto;
+    gap: unset;
+    justify-content: space-between;
+    text-align: left;
+    align-items: center;
+    justify-items: unset;
+    max-width: 1110px;
+    width: 100%;
+    margin: 0 auto;
+  }
+}
+
+.cta-content h2 {
+  color: $clr-text-light;
+}

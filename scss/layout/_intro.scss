@@ -1,0 +1,154 @@
+@use "../abstracts" as *;
+@use "../base/typography" as typo;
+
+.intro {
+  display: grid;
+  padding: 0 24px;
+  gap: 101px;
+  margin-top: -72px;
+  margin-bottom: 101px;
+  @include respond(small, min) {
+    padding: 0 97.5px;
+    gap: 118px;
+    margin-top: -96px;
+    margin-bottom: 118px;
+    position: relative;
+    z-index: 4;
+  }
+  @include respond(large, min) {
+    padding: 0;
+    gap: 121px;
+    max-width: 1110px;
+    width: 100%;
+    margin: 0 auto;
+    margin-top: -70px;
+    margin-bottom: 0;
+  }
+}
+
+.intro-article {
+  display: grid;
+  gap: 48px;
+  @include respond(small, min) {
+    gap: 56px;
+  }
+  @include respond(large, min) {
+    gap: 125px;
+    grid-template-columns: 540px 1fr;
+    align-items: center;
+  }
+}
+
+.intro-article-img {
+  width: 100%;
+  height: auto;
+  box-shadow: 0 75px 100px -50px hsla(219, 20%, 28%, 0.5);
+  position: relative;
+  z-index: 9;
+}
+
+.intro-article-text {
+  display: grid;
+  gap: 13px;
+  text-align: center;
+  padding-top: 43px;
+  position: relative;
+  @include respond(small, min) {
+    gap: 27px;
+    padding-top: 46px;
+    max-width: 457px;
+    width: 100%;
+    margin: 0 auto;
+  }
+  @include respond(large, min) {
+    margin: 0;
+    text-align: left;
+    padding-top: 62px;
+  }
+}
+
+.intro-article-text::before {
+  content: "";
+  position: absolute;
+  background: url("../images/patterns/pattern-divide.svg");
+  width: 71px;
+  height: 7px;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  @include respond(large, min) {
+    left: 0;
+    transform: unset;
+  }
+}
+
+.intro-article-text h3 span {
+  display: block;
+}
+
+.locally {
+  @include respond(large, min) {
+    gap: 125px;
+    grid-template-columns: 1fr 540px;
+    align-items: center;
+  }
+}
+
+.locally .intro-article-text {
+  @include respond(large, min) {
+    grid-column: 1;
+    grid-row: 1;
+  }
+}
+
+.pattern-curve-top-left {
+  display: none;
+  @include respond(medium, min) {
+    display: block;
+    position: absolute;
+    pointer-events: none;
+    bottom: -118px;
+    right: -511px;
+  }
+  @include respond(large, min) {
+    bottom: 80px;
+    right: -165px;
+  }
+}
+
+.pattern-curve-top-right {
+  display: none;
+  @include respond(medium, min) {
+    display: block;
+    position: absolute;
+    top: 196px;
+    left: -517px;
+    pointer-events: none;
+  }
+  @include respond(large, min) {
+    top: 320px;
+    left: -165px;
+  }
+}
+
+.lines {
+  display: none;
+  @include respond(medium, min) {
+    display: block;
+    position: absolute;
+    pointer-events: none;
+    z-index: 10;
+    right: 40px;
+    bottom: 371px;
+  }
+  @include respond(large, min) {
+    bottom: 362px;
+    right: -114px;
+  }
+}
+
+.no-shadow {
+  @include respond(large, min) {
+    box-shadow: none;
+  }
+}

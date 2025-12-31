@@ -1,0 +1,306 @@
+@use "../abstracts" as *;
+@use "../base/typography" as typo;
+
+.reservation {
+  padding: 0 24px;
+  margin-top: -137px;
+  margin-bottom: 86px;
+  position: relative;
+  z-index: 1;
+  @include respond(small, min) {
+    margin-top: -230px;
+    margin-bottom: 120px;
+  }
+  @include respond(large, min) {
+    max-width: 1110px;
+    width: 100%;
+    margin: 0 auto;
+    margin-bottom: 101px;
+    margin-top: -342px;
+  }
+}
+
+.reservation-form {
+  background-color: $clr-body-bg;
+  padding: 34px 32px;
+  box-shadow: 0 75px 100px -50px hsla(219, 20%, 28%, 0.5);
+  display: grid;
+  gap: 34px;
+  @include respond(small, min) {
+    max-width: 540px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 48px;
+  }
+  @include respond(large, min) {
+    margin: 0;
+    justify-self: end;
+    gap: 32px;
+    position: relative;
+  }
+}
+
+.reservation-form::before {
+  @include respond(large, min) {
+    content: "";
+    position: absolute;
+    width: 160px;
+    height: 76px;
+    background-image: url("../images/patterns/pattern-lines.svg");
+    left: -80px;
+    bottom: -23px;
+    z-index: -1;
+    pointer-events: none;
+  }
+}
+
+.reservation-form::after {
+  @include respond(large, min) {
+    content: "";
+    position: absolute;
+    width: 993px;
+    height: 320px;
+    background-image: url("../images/patterns/pattern-curve-bottom-right.svg");
+    right: 282px;
+    top: 341px;
+    z-index: -2;
+    pointer-events: none;
+  }
+}
+
+label {
+  color: $clr-bg-dark;
+}
+
+input {
+  outline: none;
+  border: none;
+  background: none;
+  width: 100%;
+  padding: 0 15px 15px 15px;
+  border-bottom: 1px solid #8e8e8e;
+  @include text-preset(typo.$body-1);
+  line-height: 28px;
+  color: $clr-text-dark;
+  caret-color: $clr-accent;
+}
+
+input::placeholder {
+  color: hsla(0, 0%, 7%, 0.5);
+}
+
+input:focus-visible {
+  outline-offset: 4px;
+  outline: 2px solid $clr-accent;
+}
+
+.people-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.real-input {
+  width: 100%;
+  color: transparent;
+  position: relative;
+  z-index: 2;
+  cursor: pointer;
+}
+
+.people-display {
+  position: absolute;
+  color: #151515;
+  @include text-preset(typo.$heading-m);
+  left: 50%;
+  transform: translateX(-50%);
+  pointer-events: none;
+  white-space: nowrap;
+  z-index: 1;
+  cursor: pointer;
+}
+
+.people-btn {
+  color: #9e7f66;
+  border: none;
+  outline: none;
+  background: none;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 48px;
+  height: 48px;
+}
+
+.people-btn:focus-visible {
+  border-radius: 50%;
+  outline-offset: 4px;
+  outline: 2px solid $clr-accent;
+}
+
+.minus {
+  position: absolute;
+  top: -12px;
+  left: 0;
+  z-index: 3;
+}
+
+.plus {
+  position: absolute;
+  top: -12px;
+  right: 0;
+  z-index: 3;
+}
+
+.date-fieldset {
+  border: none;
+  outline: none;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+  @include respond(xs, min) {
+    grid-template-columns: minmax(73px, 1fr) minmax(73px, 1fr) minmax(88px, 1fr);
+    grid-template-rows: repeat(2, auto);
+    column-gap: 14px;
+    row-gap: 8px;
+  }
+  @include respond(small, min) {
+    grid-template-columns: 1fr 80px 80px 97px;
+    gap: 16px;
+    align-items: center;
+  }
+}
+
+.date-label-group {
+  @include respond(xs, min) {
+    grid-row: 1;
+    grid-column: 1 / 4;
+  }
+  @include respond(small, min) {
+    grid-column: unset;
+  }
+}
+
+.time-fieldset {
+  border: none;
+  outline: none;
+  display: grid;
+  gap: 8px;
+  grid-template-columns: 1fr;
+  @include respond(xs, min) {
+    grid-template-columns: minmax(73px, 1fr) minmax(73px, 1fr) minmax(88px, 1fr);
+    grid-template-rows: repeat(2, auto);
+    column-gap: 14px;
+    row-gap: 8px;
+  }
+  @include respond(small, min) {
+    grid-template-columns: 1fr 80px 80px 97px;
+    gap: 16px;
+    align-items: center;
+  }
+}
+
+.time-label-group {
+  @include respond(xs, min) {
+    grid-row: 1;
+    grid-column: 1 / 4;
+  }
+  @include respond(small, min) {
+    grid-column: unset;
+  }
+}
+
+.ampm-dropdown {
+  position: relative;
+  z-index: 5;
+}
+
+.ampm-toggle {
+  border: none;
+  outline: none;
+  background: none;
+  @include text-preset(typo.$body-1);
+  color: $clr-text-dark;
+  line-height: 28px;
+  width: 100%;
+  border-bottom: 1px solid #8e8e8e;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 15px 15px 15px;
+  cursor: pointer;
+}
+
+.ampm-toggle:focus-visible {
+  outline-offset: 4px;
+  outline: 2px solid $clr-accent;
+}
+
+.ampm-options {
+  background-color: $clr-body-bg;
+  box-shadow: 0 15px 25px 0 hsla(219, 20%, 28%, 0.25);
+  padding: 18px 30px 13px 16px;
+  list-style: none;
+  position: absolute;
+  top: 51px;
+  left: 0;
+  z-index: 6;
+  @include text-preset(typo.$body-1);
+  line-height: 28px;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.ampm-options:focus-visible {
+  outline-offset: 4px;
+  outline: 2px solid $clr-accent;
+}
+
+.option-time {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  margin-bottom: 16px;
+  width: 60px;
+}
+
+.option-time:last-child {
+  margin-bottom: 0;
+}
+
+.ampm-options li .check {
+  visibility: hidden;
+}
+
+.ampm-options li[aria-selected="true"] .check {
+  visibility: visible;
+}
+
+#name-error,
+#email-error {
+  padding-left: 16px;
+  margin-top: 8px;
+}
+
+.error-message {
+  color: $clr-error-dark;
+  @include text-preset(typo.$error);
+}
+
+.input-error {
+  border-color: $clr-error-dark;
+}
+
+.input-error::placeholder {
+  color: $clr-error-light;
+}
+
+.fieldset-error {
+  color: $clr-error-dark;
+}
+
+.date-label-group,
+.time-label-group {
+  display: grid;
+  gap: 1px;
+}
